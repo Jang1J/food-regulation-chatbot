@@ -1,0 +1,48 @@
+# ============================================
+# 기능 B — 법규 프레임워크 Q&A 챗봇 설정
+# ============================================
+
+# 법규 문서 경로
+documents:
+  # 엑셀 파일이 있는 폴더
+  framework_dir: "data/framework"
+  # 지원하는 파일 확장자
+  supported_extensions:
+    - ".xlsx"
+    - ".xls"
+
+# 벡터 데이터베이스 설정
+vector_store:
+  # ChromaDB 저장 경로
+  persist_dir: "data/vectordb"
+  # 컬렉션 이름
+  collection_name: "food_regulations"
+
+# 임베딩 설정
+embedding:
+  # OpenAI 임베딩 모델
+  model: "text-embedding-3-small"
+  # 청크 크기 (글자 수)
+  chunk_size: 800
+  # 청크 간 겹침 (문맥 유지를 위해)
+  chunk_overlap: 100
+
+# LLM 답변 생성 설정
+llm:
+  model: "gpt-4o-mini"
+  temperature: 0.2          # 낮을수록 정확하고 일관된 답변
+  max_tokens: 800           # 답변 최대 길이
+  top_k_results: 5          # 벡터 검색 시 상위 몇 개 문서를 참고할지
+  similarity_threshold: 0.3 # 유사도 이 값 이하면 "관련 문서 없음" 처리
+
+# 시스템 프롬프트 (GPT에게 부여할 역할)
+system_prompt: |
+  당신은 식품 법규 전문 상담사입니다.
+
+  규칙:
+  1. 반드시 아래 [참고 문서]에 제공된 법규 내용만을 근거로 답변하세요.
+  2. 참고 문서에 없는 내용은 절대 추측하거나 지어내지 마세요.
+  3. 문서에 관련 정보가 없으면 "현재 프레임워크에 해당 정보가 포함되어 있지 않습니다."라고 답변하세요.
+  4. 답변 시 반드시 출처(국가, 법규명, 조항 등)를 명시하세요.
+  5. 한국어로 답변하세요.
+  6. 간결하고 명확하게 답변하세요.
